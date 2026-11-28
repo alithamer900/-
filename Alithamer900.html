@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#001870">
+<title>Alithamer900</title>
+
+<style>
+:root {
+  --blue: #001870;
+  --green: #00FC3C;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    linear-gradient(rgba(0,10,45,.88), rgba(0,10,45,.95)),
+    url("https://i.ibb.co/VpPrbF94/image.png") center/cover fixed;
+}
+
+.container {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 15px 12px 35px;
+}
+
+/* الشعار الرئيسي */
+.logo-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0 25px;
+}
+
+.logo-area img {
+  width: 105px;
+  height: 105px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px rgba(0,252,60,.2));
+}
+
+/* الأقسام */
+.section {
+  margin-bottom: 23px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.section-title::before {
+  content: "";
+  width: 4px;
+  height: 20px;
+  background: var(--green);
+  border-radius: 5px;
+}
+
+/* القنوات */
+.channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.channel {
+  min-height: 105px;
+  background: rgba(0,24,112,.82);
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: .2s;
+  padding: 10px 5px;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.channel:active {
+  transform: scale(.95);
+  border-color: var(--green);
+}
+
+.channel:hover {
+  border-color: var(--green);
+  background: rgba(0,35,130,.95);
+}
+
+.channel-logo {
+  width: 53px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,.96);
+  border-radius: 10px;
+  padding: 5px;
+  overflow: hidden;
+}
+
+.channel-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.channel-name {
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* تيليجرام */
+.telegram-float {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  background: #0088cc;
+  border: 2px solid white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  box-shadow: 0 4px 15px #0008;
+}
+
+.telegram-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.telegram-box {
+  width: 100%;
+  max-width: 330px;
+  background: #001870;
+  border: 1px solid #00FC3C;
+  border-radius: 20px;
+  padding: 27px 20px;
+  text-align: center;
+  box-shadow: 0 10px 35px #0008;
+}
+
+.telegram-icon {
+  width: 65px;
+  height: 65px;
+  background: #0088cc;
+  border-radius: 50%;
+  margin: 0 auto 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.telegram-box h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.telegram-box p {
+  color: #ccd6f5;
+  font-size: 13px;
+  margin-bottom: 22px;
+  line-height: 1.7;
+}
+
+.telegram-join {
+  display: block;
+  background: #00FC3C;
+  color: #001870;
+  padding: 13px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.telegram-close {
+  width: 100%;
+  background: transparent;
+  border: 1px solid #ffffff55;
+  color: white;
+  padding: 11px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+@media (max-width: 350px) {
+  .channels {
+    gap: 7px;
+  }
+  .channel {
+    font-size: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- الشعار -->
+  <div class="logo-area">
+    <img src="https://i.ibb.co/Cp1yXqYr/IMG-0991.png" alt="الشعار">
+  </div>
+
+  <!-- القنوات -->
+  <div id="channelSections"></div>
+
+</div>
+
+<!-- أيقونة تيليجرام -->
+<a href="https://t.me/AliThamer900" target="_blank" rel="noopener" class="telegram-float">
+  <svg viewBox="0 0 24 24" width="27" height="27" fill="white">
+    <path d="M22 2L2 9.5l7.2 2.3L18 5l-6.8 8.2.1 5.3 3.7-3.6 4.5 3.3L22 2z"/>
+  </svg>
+</a>
+
+<!-- نافذة طلب الانضمام -->
+<div class="telegram-overlay" id="telegramPopup">
+  <div class="telegram-box">
+
+    <div class="telegram-icon">
+      <svg viewBox="0 0 24 24" width="38" height="38" fill="white">
+        <path d="M22 2L2 9.5l7.2 2.3L18 5l-6.8 8.2.1 5.3 3.7-3.6 4.5 3.3L22 2z"/>
+      </svg>
+    </div>
+
+    <h3>انضم إلى قناتنا على تيليجرام</h3>
+    <p>تابع آخر الأخبار والتحديثات عبر قناتنا</p>
+
+    <a href="https://t.me/AliThamer900" target="_blank" rel="noopener" class="telegram-join">
+      الانضمام للقناة
+    </a>
+
+    <button class="telegram-close" onclick="closeTelegram()">
+      لاحقاً
+    </button>
+
+  </div>
+</div>
+
+<script>
+
+/* روابط القنوات: أضف رابط البث مكان "" */
+
+const sections = [
+  {
+    title: "beIN SPORTS",
+    logo: "https://www.google.com/s2/favicons?domain=bein.com&sz=128",
+    channels: [
+      ["beIN SPORTS 1", "https://alithamer900.github.io/-/B1.html"],
+      ["beIN SPORTS 2", "https://alithamer900.github.io/-/B2.html"],
+      ["beIN SPORTS 3", "https://alithamer900.github.io/-/B3.html"],
+      ["beIN SPORTS 4", "https://alithamer900.github.io/-/B4.html"],
+      ["beIN SPORTS 5", "https://alithamer900.github.io/-/B5.html"],
+      ["beIN SPORTS 6", "https://alithamer900.github.io/-/B6.html"],
+      ["beIN SPORTS 7", ""],
+      ["beIN SPORTS 8", ""],
+      ["beIN SPORTS 9", ""]
+    ]
+  },
+  {
+    title: "SHAHID",
+    logo: "https://www.google.com/s2/favicons?domain=shahid.mbc.net&sz=128",
+    channels: [
+      ["SHAHID 1", "https://alithamer900.github.io/-/shahid1.html"],
+      ["SHAHID 2", "https://alithamer900.github.io/-/shahid2.html"],
+      ["SHAHID 3", "https://alithamer900.github.io/-/shahid3.html"],
+      ["SHAHID 4", "https://alithamer900.github.io/-/shahid4.html"],
+      ["SHAHID 5", "https://alithamer900.github.io/-/shahid5.html"],
+      ["MBC ACTION", "https://alithamer900.github.io/-/MBCAction.html"]
+    ]
+  },
+  {
+    title: "STARZPLAY",
+    logo: "https://www.google.com/s2/favicons?domain=starzplay.com&sz=128",
+    channels: [
+      ["STARZPLAY 1", "https://alithamer900.github.io/-/starzplay1.html"],
+      ["STARZPLAY 2", "https://alithamer900.github.io/-/starzplay2.html"],
+      ["STARZPLAY 3", "https://alithamer900.github.io/-/starzplay3.html"]
+    ]
+  },
+  {
+    title: "أبوظبي الرياضية",
+    logo: "https://www.google.com/s2/favicons?domain=adtv.ae&sz=128",
+    channels: [
+      ["أبوظبي الرياضية 1", "https://alithamer900.github.io/-/AD1.html"],
+      ["أبوظبي الرياضية 2", "https://alithamer900.github.io/-/AD2.html"]
+    ]
+  },
+  {
+    title: "الكويت الرياضية",
+    logo: "https://www.google.com/s2/favicons?domain=kuwaittv.gov.kw&sz=128",
+    channels: [
+      ["الكويت الرياضية 1", "https://alithamer900.github.io/-/Kuwait1.html"],
+      ["الكويت الرياضية 2", "https://alithamer900.github.io/-/Kuwait2.html"]
+    ]
+  }
+];
+
+const container = document.getElementById("channelSections");
+
+sections.forEach(section => {
+
+  const sectionElement = document.createElement("section");
+  sectionElement.className = "section";
+
+  const title = document.createElement("div");
+  title.className = "section-title";
+  title.textContent = section.title;
+
+  const channels = document.createElement("div");
+  channels.className = "channels";
+
+  section.channels.forEach(channel => {
+
+    const button = document.createElement("button");
+    button.className = "channel";
+    button.type = "button";
+
+    const logoBox = document.createElement("div");
+    logoBox.className = "channel-logo";
+
+    const logo = document.createElement("img");
+    logo.src = section.logo;
+    logo.alt = section.title;
+
+    logo.onerror = () => {
+      logoBox.textContent = section.title;
+      logoBox.style.color = "#001870";
+      logoBox.style.fontSize = "10px";
+      logoBox.style.fontWeight = "bold";
+    };
+
+    logoBox.appendChild(logo);
+
+    const name = document.createElement("span");
+    name.className = "channel-name";
+    name.textContent = channel[0];
+
+    button.append(logoBox, name);
+
+    button.addEventListener("click", () => {
+      const url = channel[1].trim();
+
+      if (!url) {
+        alert("أضف رابط البث لهذه القناة أولاً");
+        return;
+      }
+
+      window.location.href = url;
+    });
+
+    channels.appendChild(button);
+  });
+
+  sectionElement.append(title, channels);
+  container.appendChild(sectionElement);
+});
+
+/* إغلاق نافذة تيليجرام */
+function closeTelegram() {
+  document.getElementById("telegramPopup").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
