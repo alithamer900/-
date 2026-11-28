@@ -146,6 +146,7 @@ body {
   align-items: center;
   z-index: 999;
   box-shadow: 0 4px 15px #0008;
+  text-decoration: none;
 }
 
 .telegram-overlay {
@@ -219,6 +220,7 @@ body {
   .channels {
     gap: 7px;
   }
+
   .channel {
     font-size: 10px;
   }
@@ -241,7 +243,11 @@ body {
 </div>
 
 <!-- أيقونة تيليجرام -->
-<a href="https://t.me/AliThamer900" target="_blank" rel="noopener" class="telegram-float">
+<a href="https://t.me/AliThamer900"
+   target="_blank"
+   rel="noopener"
+   class="telegram-float">
+
   <svg viewBox="0 0 24 24" width="27" height="27" fill="white">
     <path d="M22 2L2 9.5l7.2 2.3L18 5l-6.8 8.2.1 5.3 3.7-3.6 4.5 3.3L22 2z"/>
   </svg>
@@ -249,6 +255,7 @@ body {
 
 <!-- نافذة طلب الانضمام -->
 <div class="telegram-overlay" id="telegramPopup">
+
   <div class="telegram-box">
 
     <div class="telegram-icon">
@@ -258,9 +265,13 @@ body {
     </div>
 
     <h3>انضم إلى قناتنا على تيليجرام</h3>
+
     <p>تابع آخر الأخبار والتحديثات عبر قناتنا</p>
 
-    <a href="https://t.me/AliThamer900" target="_blank" rel="noopener" class="telegram-join">
+    <a href="https://t.me/AliThamer900"
+       target="_blank"
+       rel="noopener"
+       class="telegram-join">
       الانضمام للقناة
     </a>
 
@@ -273,9 +284,10 @@ body {
 
 <script>
 
-/* روابط القنوات: أضف رابط البث مكان "" */
+/* روابط القنوات */
 
 const sections = [
+
   {
     title: "beIN SPORTS",
     logo: "https://www.google.com/s2/favicons?domain=bein.com&sz=128",
@@ -291,6 +303,7 @@ const sections = [
       ["beIN SPORTS 9", ""]
     ]
   },
+
   {
     title: "SHAHID",
     logo: "https://www.google.com/s2/favicons?domain=shahid.mbc.net&sz=128",
@@ -303,6 +316,7 @@ const sections = [
       ["MBC ACTION", "https://alithamer900.github.io/-/MBCAction.html"]
     ]
   },
+
   {
     title: "STARZPLAY",
     logo: "https://www.google.com/s2/favicons?domain=starzplay.com&sz=128",
@@ -312,6 +326,18 @@ const sections = [
       ["STARZPLAY 3", "https://alithamer900.github.io/-/starzplay3.html"]
     ]
   },
+
+  /* كورة بلس قبل أبوظبي الرياضية */
+  {
+    title: "كورة بلس",
+    logo: "https://www.google.com/s2/favicons?domain=koraplus.com&sz=128",
+    channels: [
+      ["كورة بلس 1", "https://alithamer900.github.io/-/koraplus1.html"],
+      ["كورة بلس 2", "https://alithamer900.github.io/-/koraplus2.html"],
+      ["كورة بلس 3", "https://alithamer900.github.io/-/koraplus3.html"]
+    ]
+  },
+
   {
     title: "أبوظبي الرياضية",
     logo: "https://www.google.com/s2/favicons?domain=adtv.ae&sz=128",
@@ -320,6 +346,18 @@ const sections = [
       ["أبوظبي الرياضية 2", "https://alithamer900.github.io/-/AD2.html"]
     ]
   },
+
+  /* الرياضية السعودية */
+  {
+    title: "الرياضية السعودية 🇸🇦",
+    logo: "https://www.google.com/s2/favicons?domain=ksa-sport.com&sz=128",
+    channels: [
+      ["السعودية الرياضية 1", "https://alithamer900.github.io/-/KSA1.html"],
+      ["السعودية الرياضية 2", "https://alithamer900.github.io/-/KSA2.html"],
+      ["السعودية الرياضية 3", "https://alithamer900.github.io/-/KSA3.html"]
+    ]
+  },
+
   {
     title: "الكويت الرياضية",
     logo: "https://www.google.com/s2/favicons?domain=kuwaittv.gov.kw&sz=128",
@@ -328,7 +366,10 @@ const sections = [
       ["الكويت الرياضية 2", "https://alithamer900.github.io/-/Kuwait2.html"]
     ]
   }
+
 ];
+
+/* إنشاء الأقسام والقنوات */
 
 const container = document.getElementById("channelSections");
 
@@ -373,6 +414,7 @@ sections.forEach(section => {
     button.append(logoBox, name);
 
     button.addEventListener("click", () => {
+
       const url = channel[1].trim();
 
       if (!url) {
@@ -381,16 +423,20 @@ sections.forEach(section => {
       }
 
       window.location.href = url;
+
     });
 
     channels.appendChild(button);
+
   });
 
   sectionElement.append(title, channels);
   container.appendChild(sectionElement);
+
 });
 
 /* إغلاق نافذة تيليجرام */
+
 function closeTelegram() {
   document.getElementById("telegramPopup").style.display = "none";
 }
