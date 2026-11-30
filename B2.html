@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#001870">
 
 <title>Alithamer900</title>
 
@@ -121,6 +120,7 @@ html, body {
 
 /* الوضع العمودي */
 @media screen and (orientation: portrait) {
+
   .jw-controlbar .jw-button-container {
     justify-content: center !important;
     gap: 0px !important;
@@ -129,6 +129,10 @@ html, body {
 
   .jw-controlbar .jw-button-container > * {
     margin: 0 !important;
+  }
+
+  /* تقريب الأزرار اليسرى للوسط بشكل متساوٍ */
+  .jw-controlbar .jw-button-container > * {
     flex-shrink: 0 !important;
   }
 
@@ -138,84 +142,6 @@ html, body {
   }
 }
 
-/* نافذة تيليجرام */
-.telegram-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.82);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 2147483000;
-  padding: 20px;
-}
-
-.telegram-box {
-  width: 100%;
-  max-width: 330px;
-  background: #001870;
-  border: 1px solid #00FC3C;
-  border-radius: 20px;
-  padding: 27px 20px;
-  text-align: center;
-  box-shadow: 0 10px 35px #0008;
-  color: white;
-}
-
-.telegram-icon {
-  width: 65px;
-  height: 65px;
-  background: #0088cc;
-  border-radius: 50%;
-  margin: 0 auto 18px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.telegram-box h3 {
-  font-size: 18px;
-  margin: 0 0 10px;
-  color: white;
-}
-
-.telegram-box p {
-  color: #ccd6f5;
-  font-size: 13px;
-  margin: 0 0 22px;
-  line-height: 1.7;
-}
-
-.telegram-join {
-  display: block;
-  background: #00FC3C;
-  color: #001870;
-  padding: 13px;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: bold;
-  margin-bottom: 10px;
-}
-
-.telegram-close {
-  width: 100%;
-  background: transparent;
-  border: 1px solid #ffffff55;
-  color: white;
-  padding: 11px;
-  border-radius: 10px;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.telegram-close:active,
-.telegram-join:active {
-  transform: scale(.97);
-}
-
-.telegram-overlay.hidden {
-  display: none;
-}
 </style>
 </head>
 
@@ -232,37 +158,6 @@ html, body {
   <div class="error-message" id="errorMessage">لا يوجد بث حاليًا</div>
 </div>
 
-<!-- نافذة طلب الانضمام -->
-<div class="telegram-overlay" id="telegramPopup">
-
-  <div class="telegram-box">
-
-    <div class="telegram-icon">
-      <svg viewBox="0 0 24 24" width="38" height="38" fill="white">
-        <path d="M22 2L2 9.5l7.2 2.3L18 5l-6.8 8.2.1 5.3 3.7-3.6 4.5 3.3L22 2z"/>
-      </svg>
-    </div>
-
-    <h3>انضم إلى قناتنا على تيليجرام</h3>
-
-    <p>تابع آخر الأخبار والتحديثات عبر قناتنا</p>
-
-    <a
-      href="https://t.me/AliThamer900"
-      target="_blank"
-      rel="noopener"
-      class="telegram-join"
-      id="telegramJoin">
-      الانضمام للقناة
-    </a>
-
-    <button class="telegram-close" id="telegramClose">
-      لاحقاً
-    </button>
-
-  </div>
-</div>
-
 <script>
 
 jwplayer.key = 'XSuP4qMl+9tK17QNb+4+th2Pm9AWgMO/cYH8CI0HGGr7bdjo';
@@ -271,13 +166,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const container = document.getElementById("videoContainer");
   const logo = document.getElementById("overlay-logo");
-  const popup = document.getElementById("telegramPopup");
-  const closeButton = document.getElementById("telegramClose");
-  const joinButton = document.getElementById("telegramJoin");
 
   let isExpanded = false;
   let soundActivated = false;
-  let popupClosed = false;
 
   var player = jwplayer("player").setup({
 
@@ -342,31 +233,15 @@ document.addEventListener("DOMContentLoaded", function () {
     } catch (error) {
       console.log("Fullscreen requires user interaction");
     }
-
   }
 
-  /* إغلاق نافذة تيليجرام */
-  function closeTelegram() {
+  openFullscreen();
 
-    if (popupClosed) return;
-
-    popupClosed = true;
-    popup.classList.add("hidden");
-
-    firstInteraction();
-
-  }
-
-  closeButton.addEventListener("click", closeTelegram);
-
-  joinButton.addEventListener("click", function () {
-    closeTelegram();
+  window.addEventListener("load", function () {
+    setTimeout(openFullscreen, 300);
   });
 
-  /* تشغيل المشغل بعد إغلاق النافذة */
   function firstInteraction() {
-
-    if (!popupClosed) return;
 
     if (!soundActivated) {
 
@@ -396,8 +271,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (window.innerWidth > window.innerHeight) {
 
       setTimeout(function () {
-
-        if (!popupClosed) return;
 
         openFullscreen();
         setVideoSize();
@@ -464,7 +337,7 @@ document.addEventListener("DOMContentLoaded", function () {
   <g>
   <path d="M22.661,20.5H36c1.104,0,2-0.896,2-2s-.896-2-2-2H19c-1.104,0-2.5,1.276-2.5,2.381v17c0,1.104.896,2,2,2s2-.896,2-2V24.876l16.042,15.791c.391.391,1.027.586,1.539.586s1.086-.195,1.477-.586c.781-.781.812-2.237.031-3.019L22.661,20.5z"></path>
   <path d="M83,16.5H66c-1.104,0-2,.896-2,2s.896,2,2,2h12.605L61.647,37.648c-.781.781-.781,2.142,0,2.923.39.391.902.633,1.414.633s.774-.171,1.164-.562l16.274-16.5v11.738c0,1.104.896,2,2,2s2-.896,2-2v-17c0-1.104-.896-2-2-2z"></path>
-  <path d="M36.542,60.962L20.5,76.754V65.881c0-1.104-.896-2-2-2s-.896,2-.896,2v17c0,1.104,1.396,1.619,2.5,1.619h17c1.104,0,2-.896,2-2s-.896-2-2-2H22.529L39.62,63.6c.781-.781.656-1.951-.125-2.732C38.715,60.086,37.322,60.181,36.542,60.962z"></path>
+  <path d="M36.542,60.962L20.5,76.754V65.881c0-1.104-.896-2-2-2s-2,.896-2,2v17c0,1.104,1.396,1.619,2.5,1.619h17c1.104,0,2-.896,2-2s-.896-2-2-2H22.529L39.62,63.6c.781-.781.656-1.951-.125-2.732C38.715,60.086,37.322,60.181,36.542,60.962z"></path>
   <path d="M82.5,63.881c-1.104,0-2,0.896-2,2v11.606L64.226,60.962c-.78-.781-1.923-.781-2.703,0-.781.781-.719,1.856.062,2.638l17.152,16.9H66c-1.104,0-2,.896-2,2s.896,2,2,2h17c1.104,0,1.5-.515,1.5-1.619v-17c0-1.104-.896-2-2-2z"></path>
   </g></svg>`;
 
