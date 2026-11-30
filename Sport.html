@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>Alithamer900</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: white;
+  font-family: Arial, sans-serif;
+  background:
+    linear-gradient(rgba(0,15,60,.78), rgba(0,15,60,.86)),
+    url("https://i.ibb.co/VpPrbF94/image.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.container {
+  width: 100%;
+  padding: 12px;
+}
+
+/* الشعار */
+.logo-box {
+  text-align: center;
+  padding: 10px 0 15px;
+}
+
+.logo {
+  width: 120px;
+  max-width: 40%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* السيرفرات */
+.servers-title {
+  font-weight: bold;
+  margin: 10px 0;
+  font-size: 17px;
+}
+
+.servers {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 5px 2px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #00FC3C transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.server {
+  flex: 0 0 100px;
+  background: #00FC3C;
+  color: #001870;
+  border: 2px solid #00FC3C;
+  padding: 13px 8px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.server.active {
+  background: #001870;
+  color: #00FC3C;
+}
+
+/* المشغل */
+.player {
+  width: 100%;
+  background: black;
+  border: 2px solid #00FC3C;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 5px;
+  position: relative;
+}
+
+.player iframe {
+  width: 100%;
+  height: 260px;
+  border: none;
+  display: block;
+  background: black;
+}
+
+/* زر الشاشة الكاملة */
+.fullscreen-btn {
+  background: #00FC3C;
+  color: #001870;
+  border: none;
+  padding: 10px 14px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 20;
+
+  opacity: 1;
+  transition: opacity .4s ease;
+}
+
+.player.controls-hidden .fullscreen-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* الشاشة الكاملة */
+.player:fullscreen {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  background: black;
+}
+
+.player:fullscreen iframe {
+  width: 100%;
+  height: 100%;
+}
+
+.player:-webkit-full-screen {
+  width: 100%;
+  height: 100%;
+  background: black;
+  border: none;
+  border-radius: 0;
+}
+
+.player:-webkit-full-screen iframe {
+  width: 100%;
+  height: 100%;
+}
+
+/* أسفل الصفحة */
+.footer {
+  text-align: center;
+  font-size: 12px;
+  color: #ccc;
+  margin-top: 20px;
+  padding-bottom: 10px;
+}
+
+/* نافذة التليجرام */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.popup {
+  background: #001870;
+  border: 2px solid #00FC3C;
+  border-radius: 18px;
+  padding: 25px 20px;
+  text-align: center;
+  width: 100%;
+  max-width: 350px;
+}
+
+.popup h2 {
+  color: #00FC3C;
+  font-size: 21px;
+  margin-top: 0;
+}
+
+.popup p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.join-btn {
+  display: block;
+  background: #00FC3C;
+  color: #001870;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 18px;
+}
+
+.close-btn {
+  background: transparent;
+  color: white;
+  border: 1px solid #00FC3C;
+  padding: 12px;
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 12px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- الشعار -->
+<div class="logo-box">
+  <img
+    class="logo"
+    src="https://i.ibb.co/Cp1yXqYr/IMG-0991.png"
+    alt="Alithamer900">
+</div>
+
+<div class="servers-title">السيرفرات</div>
+
+<!-- السيرفرات -->
+<div class="servers">
+<button class="server active" onclick="changeServer(1)">السيرفر 1</button>
+<button class="server" onclick="changeServer(2)">السيرفر 2</button>
+<button class="server" onclick="changeServer(3)">السيرفر 3</button>
+<button class="server" onclick="changeServer(4)">السيرفر 4</button>
+<button class="server" onclick="changeServer(5)">السيرفر 5</button>
+<button class="server" onclick="changeServer(6)">السيرفر 6</button>
+<button class="server" onclick="changeServer(7)">السيرفر 7</button>
+<button class="server" onclick="changeServer(8)">السيرفر 8</button>
+<button class="server" onclick="changeServer(9)">السيرفر 9</button>
+</div>
+
+<!-- المشغل -->
+<div class="player" id="playerBox">
+
+<iframe
+id="videoPlayer"
+src=""
+allowfullscreen
+referrerpolicy="no-referrer"
+sandbox="allow-scripts allow-same-origin allow-forms">
+</iframe>
+
+<button
+id="fullscreenBtn"
+class="fullscreen-btn"
+onclick="toggleFullscreen()">
+⛶ شاشة كاملة
+</button>
+
+</div>
+
+<div class="footer">
+Alithamer900
+</div>
+
+</div>
+
+<!-- نافذة التليجرام -->
+<div class="popup-overlay" id="telegramPopup">
+
+<div class="popup">
+
+<h2>📢 انضم إلى قناتنا</h2>
+
+<p>
+تابع آخر الأخبار والتحديثات
+من خلال قناة التليجرام الرسمية.
+</p>
+
+<a class="join-btn"
+href="https://t.me/AliThamer900"
+target="_blank"
+rel="noopener noreferrer">
+طلب الانضمام
+</a>
+
+<button class="close-btn" onclick="closePopup()">
+إغلاق
+</button>
+
+</div>
+</div>
+
+<script>
+
+/* روابط المصادر */
+const servers = [
+"https://new.onlineworldcupfifa.com/albaplayer/sports-1/", "https://new.onlineworldcupfifa.com/albaplayer/sports-2/", "https://new.onlineworldcupfifa.com/albaplayer/sports-3/", "https://new.onlineworldcupfifa.com/albaplayer/sports-4/", "https://new.onlineworldcupfifa.com/albaplayer/sports-5/", "https://new.onlineworldcupfifa.com/albaplayer/sports-6/", "https://new.onlineworldcupfifa.com/albaplayer/sports-7/", "https://new.onlineworldcupfifa.com/albaplayer/sports-8/", "https://new.onlineworldcupfifa.com/albaplayer/sports-9/"
+];
+
+/* تغيير السيرفر */
+function changeServer(number) {
+
+  const url = servers[number - 1];
+
+  if (!url) {
+    alert("لم تتم إضافة رابط لهذا السيرفر بعد");
+    return;
+  }
+
+  const player = document.getElementById("videoPlayer");
+
+  player.src = url;
+
+  document.querySelectorAll(".server").forEach((btn, index) => {
+    btn.classList.toggle("active", index === number - 1);
+  });
+
+  showControls();
+}
+
+/* إغلاق التليجرام */
+function closePopup() {
+  document.getElementById("telegramPopup").classList.add("hidden");
+}
+
+/* إخفاء الزر بعد 5 ثوانٍ */
+let hideControlsTimer;
+
+function showControls() {
+
+  const box = document.getElementById("playerBox");
+
+  box.classList.remove("controls-hidden");
+
+  clearTimeout(hideControlsTimer);
+
+  hideControlsTimer = setTimeout(() => {
+    box.classList.add("controls-hidden");
+  }, 5000);
+}
+
+/* لمس المشغل لإظهار الزر */
+const playerBox = document.getElementById("playerBox");
+
+playerBox.addEventListener("click", showControls);
+playerBox.addEventListener("touchstart", showControls);
+
+showControls();
+
+/* الشاشة الكاملة + الوضع الأفقي */
+async function toggleFullscreen() {
+
+  const box = document.getElementById("playerBox");
+
+  try {
+
+    if (!document.fullscreenElement) {
+
+      if (box.requestFullscreen) {
+        await box.requestFullscreen();
+      } else if (box.webkitRequestFullscreen) {
+        await box.webkitRequestFullscreen();
+      }
+
+      if (screen.orientation && screen.orientation.lock) {
+        try {
+          await screen.orientation.lock("landscape");
+        } catch (e) {}
+      }
+
+    } else {
+
+      if (document.exitFullscreen) {
+        await document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) {
+        await document.webkitExitFullscreen();
+      }
+
+      if (screen.orientation && screen.orientation.unlock) {
+        screen.orientation.unlock();
+      }
+
+    }
+
+    showControls();
+
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+/* عند الخروج من الشاشة الكاملة */
+document.addEventListener("fullscreenchange", function() {
+
+  if (!document.fullscreenElement) {
+
+    if (screen.orientation && screen.orientation.unlock) {
+      screen.orientation.unlock();
+    }
+
+    showControls();
+  }
+
+});
+
+</script>
+
+</body>
+</html>
