@@ -35,12 +35,10 @@ body {
   padding: 15px 12px 35px;
 }
 
-/* الشعار والعداد */
 .logo-area {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 16px;
   padding: 10px 0 25px;
 }
 
@@ -51,13 +49,60 @@ body {
   filter: drop-shadow(0 0 12px rgba(0,252,60,.2));
 }
 
+/* عداد المشاهدين */
+.visitor-counter {
+  background: rgba(0,24,112,.88);
+  border: 1px solid rgba(0,252,60,.45);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 5px 18px #0005;
+}
+
+.visitor-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.visitor-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: rgba(0,252,60,.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green);
+  font-size: 23px;
+}
+
+.visitor-title {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.visitor-subtitle {
+  font-size: 11px;
+  color: #bdc9e9;
+  margin-top: 5px;
+}
+
 .visitor-number {
   color: var(--green);
-  font-size: 27px;
+  font-size: 25px;
   font-weight: bold;
   direction: ltr;
-  text-shadow: 0 0 12px rgba(0,252,60,.35);
-  min-width: 20px;
+}
+
+.visitor-status {
+  font-size: 10px;
+  color: #00FC3C;
+  margin-top: 4px;
+  text-align: left;
 }
 
 .section {
@@ -226,9 +271,6 @@ body {
 @media(max-width:350px) {
   .channels { gap: 7px; }
   .channel { font-size: 10px; }
-  .logo-area { gap: 10px; }
-  .logo-area img { width: 90px; height: 90px; }
-  .visitor-number { font-size: 23px; }
 }
 </style>
 </head>
@@ -239,7 +281,22 @@ body {
 
   <div class="logo-area">
     <img src="https://i.ibb.co/Cp1yXqYr/IMG-0991.png" alt="الشعار">
-    <span class="visitor-number" id="visitorCount">0</span>
+  </div>
+
+  <!-- عداد مشاهدين آخر 24 ساعة -->
+  <div class="visitor-counter">
+    <div class="visitor-info">
+      <div class="visitor-icon">♟</div>
+      <div>
+        <div class="visitor-title">مشاهدون آخر 24 ساعة</div>
+        <div class="visitor-subtitle">عدد الزوار خلال اليوم الأخير</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="visitor-number" id="visitorCount">...</div>
+      <div class="visitor-status" id="visitorStatus">جاري الاتصال</div>
+    </div>
   </div>
 
   <div id="channelSections"></div>
@@ -322,7 +379,7 @@ const sections = [
   title: "ALKASS SPORTS",
   channels: Array.from({length: 10}, (_, i) => ({
     name: "الكأس " + (i + 1),
-    url: [
+    url: [ 
       "https://alithamer900.github.io/-/K1.html",
       "",
       "https://alithamer900.github.io/-/K3.html",
@@ -487,7 +544,7 @@ function closeTelegram() {
 
 </script>
 
-<!-- Firebase: عدد زوار اليوم بتوقيت العراق -->
+<!-- Firebase Viewer Counter -->
 <script type="module">
 
 import { initializeApp }
@@ -517,23 +574,10 @@ const firebaseConfig = {
   measurementId: "G-X9PT4J87CF"
 };
 
+const DAY = 24 * 60 * 60 * 1000;
+
 const counter = document.getElementById("visitorCount");
-
-function getBaghdadDate() {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Baghdad",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit"
-  }).formatToParts(new Date());
-
-  const values = {};
-  parts.forEach(part => {
-    values[part.type] = part.value;
-  });
-
-  return `${values.year}-${values.month}-${values.day}`;
-}
+const status = document.getElementById("visitorStatus");
 
 try {
 
@@ -541,62 +585,59 @@ try {
   const db = getDatabase(app);
   const auth = getAuth(app);
 
-  await signInAnonymously(auth);
+  const visitorsRef = ref(db, "visits");
 
-  const uid = auth.currentUser.uid;
+  function updateCount(data) {
 
-  let currentDate = "";
-  let unsubscribe = null;
+    const now = Date.now();
+    const cutoff = now - DAY;
 
-  async function updateDailyCounter() {
+    const count = Object.values(data || {}).filter(timestamp =>
+      typeof timestamp === "number" &&
+      timestamp >= cutoff &&
+      timestamp <= now + 60000
+    ).length;
 
-    const today = getBaghdadDate();
-
-    if (today === currentDate) return;
-
-    currentDate = today;
-
-    if (unsubscribe) {
-      unsubscribe();
-    }
-
-    const todayRef = ref(db, "dailyVisitors/" + today);
-    const visitorRef = ref(db, "dailyVisitors/" + today + "/" + uid);
-
-    // تسجيل الزائر مرة واحدة في اليوم
-    await set(visitorRef, true);
-
-    // تحديث العدد مباشرة عند دخول زائر جديد
-    unsubscribe = onValue(todayRef, snapshot => {
-
-      const count = snapshot.exists()
-        ? Object.keys(snapshot.val()).length
-        : 0;
-
-      counter.textContent = count.toLocaleString("en-US");
-
-    }, error => {
-
-      console.error(error);
-      counter.textContent = "--";
-
-    });
-
+    counter.textContent = count.toLocaleString("en-US");
   }
 
-  await updateDailyCounter();
+  await signInAnonymously(auth);
 
-  // فحص اليوم الجديد تلقائياً
-  setInterval(() => {
-    updateDailyCounter().catch(error => {
-      console.error(error);
-    });
-  }, 30000);
+  const user = auth.currentUser;
+
+  if (!user) {
+    throw new Error("Authentication failed");
+  }
+
+  const userRef = ref(db, "visits/" + user.uid);
+
+  const snapshot = await get(userRef);
+  const lastVisit = snapshot.val();
+  const now = Date.now();
+
+  // احتساب الزائر مرة واحدة كل 24 ساعة
+  if (
+    typeof lastVisit !== "number" ||
+    now - lastVisit >= DAY
+  ) {
+    await set(userRef, now);
+  }
+
+  // تحديث العدد تلقائياً
+  onValue(visitorsRef, snapshot => {
+    updateCount(snapshot.val());
+    status.textContent = "آخر 24 ساعة";
+  }, error => {
+    console.error(error);
+    status.textContent = "تعذر تحديث العدد";
+  });
 
 } catch (error) {
 
   console.error("Firebase Counter Error:", error);
+
   counter.textContent = "--";
+  status.textContent = "خطأ في الاتصال";
 
 }
 
