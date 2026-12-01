@@ -156,67 +156,6 @@ body {
   margin-top: 20px;
   padding-bottom: 10px;
 }
-
-/* نافذة التليجرام */
-.popup-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.85);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  z-index: 9999;
-}
-
-.popup {
-  background: #001870;
-  border: 2px solid #00FC3C;
-  border-radius: 18px;
-  padding: 25px 20px;
-  text-align: center;
-  width: 100%;
-  max-width: 350px;
-}
-
-.popup h2 {
-  color: #00FC3C;
-  font-size: 21px;
-  margin-top: 0;
-}
-
-.popup p {
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-.join-btn {
-  display: block;
-  background: #00FC3C;
-  color: #001870;
-  text-decoration: none;
-  font-weight: bold;
-  padding: 14px;
-  border-radius: 12px;
-  margin-top: 18px;
-}
-
-.close-btn {
-  background: transparent;
-  color: white;
-  border: 1px solid #00FC3C;
-  padding: 12px;
-  width: 100%;
-  border-radius: 10px;
-  margin-top: 12px;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.hidden {
-  display: none !important;
-}
-
 </style>
 </head>
 
@@ -224,86 +163,68 @@ body {
 
 <div class="container">
 
-<!-- الشعار -->
-<div class="logo-box">
-  <img
-    class="logo"
-    src="https://i.ibb.co/Cp1yXqYr/IMG-0991.png"
-    alt="Alithamer900">
-</div>
+  <!-- الشعار -->
+  <div class="logo-box">
+    <img
+      class="logo"
+      src="https://i.ibb.co/Cp1yXqYr/IMG-0991.png"
+      alt="Alithamer900">
+  </div>
 
-<div class="servers-title">السيرفرات</div>
+  <div class="servers-title">السيرفرات</div>
 
-<!-- السيرفرات -->
-<div class="servers">
-<button class="server active" onclick="changeServer(1)">السيرفر 1</button>
-<button class="server" onclick="changeServer(2)">السيرفر 2</button>
-<button class="server" onclick="changeServer(3)">السيرفر 3</button>
-<button class="server" onclick="changeServer(4)">السيرفر 4</button>
-<button class="server" onclick="changeServer(5)">السيرفر 5</button>
-<button class="server" onclick="changeServer(6)">السيرفر 6</button>
-<button class="server" onclick="changeServer(7)">السيرفر 7</button>
-<button class="server" onclick="changeServer(8)">السيرفر 8</button>
-<button class="server" onclick="changeServer(9)">السيرفر 9</button>
-</div>
+  <!-- السيرفرات -->
+  <div class="servers">
+    <button class="server active" onclick="changeServer(1)">السيرفر 1</button>
+    <button class="server" onclick="changeServer(2)">السيرفر 2</button>
+    <button class="server" onclick="changeServer(3)">السيرفر 3</button>
+    <button class="server" onclick="changeServer(4)">السيرفر 4</button>
+    <button class="server" onclick="changeServer(5)">السيرفر 5</button>
+    <button class="server" onclick="changeServer(6)">السيرفر 6</button>
+    <button class="server" onclick="changeServer(7)">السيرفر 7</button>
+    <button class="server" onclick="changeServer(8)">السيرفر 8</button>
+    <button class="server" onclick="changeServer(9)">السيرفر 9</button>
+  </div>
 
-<!-- المشغل -->
-<div class="player" id="playerBox">
+  <!-- المشغل -->
+  <div class="player" id="playerBox">
 
-<iframe
-id="videoPlayer"
-src=""
-allowfullscreen
-referrerpolicy="no-referrer"
-sandbox="allow-scripts allow-same-origin allow-forms">
-</iframe>
+    <iframe
+      id="videoPlayer"
+      src=""
+      allowfullscreen
+      referrerpolicy="no-referrer"
+      sandbox="allow-scripts allow-same-origin allow-forms">
+    </iframe>
 
-<button
-id="fullscreenBtn"
-class="fullscreen-btn"
-onclick="toggleFullscreen()">
-⛶ شاشة كاملة
-</button>
+    <button
+      id="fullscreenBtn"
+      class="fullscreen-btn"
+      onclick="toggleFullscreen()">
+      ⛶ شاشة كاملة
+    </button>
 
-</div>
+  </div>
 
-<div class="footer">
-Alithamer900
-</div>
+  <div class="footer">
+    Alithamer900
+  </div>
 
-</div>
-
-<!-- نافذة التليجرام -->
-<div class="popup-overlay" id="telegramPopup">
-
-<div class="popup">
-
-<h2>📢 انضم إلى قناتنا</h2>
-
-<p>
-تابع آخر الأخبار والتحديثات
-من خلال قناة التليجرام الرسمية.
-</p>
-
-<a class="join-btn"
-href="https://t.me/AliThamer900"
-target="_blank"
-rel="noopener noreferrer">
-طلب الانضمام
-</a>
-
-<button class="close-btn" onclick="closePopup()">
-إغلاق
-</button>
-
-</div>
 </div>
 
 <script>
 
 /* روابط المصادر */
 const servers = [
-"https://new.onlineworldcupfifa.com/albaplayer/sports-1/", "https://new.onlineworldcupfifa.com/albaplayer/sports-2/", "https://new.onlineworldcupfifa.com/albaplayer/sports-3/", "https://new.onlineworldcupfifa.com/albaplayer/sports-4/", "https://new.onlineworldcupfifa.com/albaplayer/sports-5/", "https://new.onlineworldcupfifa.com/albaplayer/sports-6/", "https://new.onlineworldcupfifa.com/albaplayer/sports-7/", "https://new.onlineworldcupfifa.com/albaplayer/sports-8/", "https://new.onlineworldcupfifa.com/albaplayer/sports-9/"
+  "https://new.onlineworldcupfifa.com/albaplayer/sports-1/",
+  "https://new.onlineworldcupfifa.com/albaplayer/sports-2/",
+  "https://new.onlineworldcupfifa.com/albaplayer/sports-3/",
+  "https://new.onlineworldcupfifa.com/albaplayer/sports-4/",
+  "https://new.onlineworldcupfifa.com/albaplayer/sports-5/",
+  "https://new.onlineworldcupfifa.com/albaplayer/sports-6/",
+  "https://new.onlineworldcupfifa.com/albaplayer/sports-7/",
+  "https://new.onlineworldcupfifa.com/albaplayer/sports-8/",
+  "https://new.onlineworldcupfifa.com/albaplayer/sports-9/"
 ];
 
 /* تغيير السيرفر */
@@ -325,11 +246,6 @@ function changeServer(number) {
   });
 
   showControls();
-}
-
-/* إغلاق التليجرام */
-function closePopup() {
-  document.getElementById("telegramPopup").classList.add("hidden");
 }
 
 /* إخفاء الزر بعد 5 ثوانٍ */
