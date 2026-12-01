@@ -157,66 +157,6 @@ body {
   padding-bottom: 10px;
 }
 
-/* نافذة التليجرام */
-.popup-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.85);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  z-index: 9999;
-}
-
-.popup {
-  background: #001870;
-  border: 2px solid #00FC3C;
-  border-radius: 18px;
-  padding: 25px 20px;
-  text-align: center;
-  width: 100%;
-  max-width: 350px;
-}
-
-.popup h2 {
-  color: #00FC3C;
-  font-size: 21px;
-  margin-top: 0;
-}
-
-.popup p {
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-.join-btn {
-  display: block;
-  background: #00FC3C;
-  color: #001870;
-  text-decoration: none;
-  font-weight: bold;
-  padding: 14px;
-  border-radius: 12px;
-  margin-top: 18px;
-}
-
-.close-btn {
-  background: transparent;
-  color: white;
-  border: 1px solid #00FC3C;
-  padding: 12px;
-  width: 100%;
-  border-radius: 10px;
-  margin-top: 12px;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.hidden {
-  display: none !important;
-}
-
 </style>
 </head>
 
@@ -273,37 +213,19 @@ Alithamer900
 
 </div>
 
-<!-- نافذة التليجرام -->
-<div class="popup-overlay" id="telegramPopup">
-
-<div class="popup">
-
-<h2>📢 انضم إلى قناتنا</h2>
-
-<p>
-تابع آخر الأخبار والتحديثات
-من خلال قناة التليجرام الرسمية.
-</p>
-
-<a class="join-btn"
-href="https://t.me/AliThamer900"
-target="_blank"
-rel="noopener noreferrer">
-طلب الانضمام
-</a>
-
-<button class="close-btn" onclick="closePopup()">
-إغلاق
-</button>
-
-</div>
-</div>
-
 <script>
 
 /* روابط المصادر */
 const servers = [
-"https://p.korax90.co/splayer/Live1.php?_reload=1796038086068/", "https://p.korax90.co/splayer/Live2.php?_reload=1796038086068", "https://p.korax90.co/splayer/Live3.php?_reload=1796038086068", "https://p.korax90.co/splayer/Live4.php?_reload=1796038086068", "https://p.korax90.co/splayer/Live5.php?_reload=1796038086068", "https://p.korax90.co/splayer/Live6.php?_reload=1796038086068", "https://p.korax90.co/splayer/Live7.php?_reload=1796038086068", "https://p.korax90.co/splayer/Live8.php?_reload=1796038086068", "https://p.korax90.co/splayer/Live9.php?_reload=1796038086068"
+"https://p.korax90.co/splayer/Live1.php?_reload=1796038086068/",
+"https://p.korax90.co/splayer/Live2.php?_reload=1796038086068",
+"https://p.korax90.co/splayer/Live3.php?_reload=1796038086068",
+"https://p.korax90.co/splayer/Live4.php?_reload=1796038086068",
+"https://p.korax90.co/splayer/Live5.php?_reload=1796038086068",
+"https://p.korax90.co/splayer/Live6.php?_reload=1796038086068",
+"https://p.korax90.co/splayer/Live7.php?_reload=1796038086068",
+"https://p.korax90.co/splayer/Live8.php?_reload=1796038086068",
+"https://p.korax90.co/splayer/Live9.php?_reload=1796038086068"
 ];
 
 /* تغيير السيرفر */
@@ -325,11 +247,6 @@ function changeServer(number) {
   });
 
   showControls();
-}
-
-/* إغلاق التليجرام */
-function closePopup() {
-  document.getElementById("telegramPopup").classList.add("hidden");
 }
 
 /* إخفاء الزر بعد 5 ثوانٍ */
