@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -38,7 +39,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 10px 0 25px;
+  padding: 10px 0 18px;
 }
 
 .logo-area img {
@@ -46,6 +47,44 @@ body {
   height: 105px;
   object-fit: contain;
   filter: drop-shadow(0 0 12px rgba(0,252,60,.2));
+}
+
+/* عداد المشاهدين */
+.viewer-counter {
+  width: fit-content;
+  min-width: 190px;
+  margin: 0 auto 25px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(0,24,112,.9);
+  border: 1px solid rgba(0,252,60,.35);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px #0005;
+  font-size: 13px;
+}
+
+.viewer-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 9px var(--green);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .4; }
+}
+
+.viewer-number {
+  color: var(--green);
+  font-size: 20px;
+  font-weight: bold;
+  min-width: 18px;
+  text-align: center;
 }
 
 .section {
@@ -226,6 +265,13 @@ body {
     <img src="https://i.ibb.co/Cp1yXqYr/IMG-0991.png" alt="الشعار">
   </div>
 
+  <!-- عداد المشاهدين -->
+  <div class="viewer-counter">
+    <span class="viewer-dot"></span>
+    <span>المشاهدون الآن</span>
+    <span class="viewer-number" id="viewer-count">0</span>
+  </div>
+
   <div id="channelSections"></div>
 
 </div>
@@ -267,7 +313,7 @@ body {
 
 <script>
 
-// ضع شعار ورابط كل قناة في الخانات المخصصة
+// القنوات والشعارات والروابط
 
 const sections = [
 
@@ -337,8 +383,6 @@ const sections = [
     }
   ]
 },
-
-/* قنوات الكأس 1 - 10 */
 
 {
   title: "ALKASS SPORTS",
@@ -598,6 +642,68 @@ sections.forEach(section => {
 function closeTelegram() {
   document.getElementById("telegramPopup").style.display = "none";
 }
+
+</script>
+
+<!-- Firebase Realtime Database -->
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+
+import {
+  getDatabase,
+  ref,
+  onValue,
+  onDisconnect,
+  set
+} from
+"https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+const firebaseConfig = {
+  databaseURL: "https://alithamer-c3e7c-default-rtdb.firebaseio.com/"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const viewersRef = ref(db, "viewers");
+
+const sessionId = crypto.randomUUID();
+const sessionRef = ref(db, "viewers/" + sessionId);
+
+const countElement = document.getElementById("viewer-count");
+
+// تحديث عدد المشاهدين
+onValue(viewersRef, (snapshot) => {
+  countElement.textContent = snapshot.numChildren();
+}, (error) => {
+  console.error("Firebase count error:", error);
+  countElement.textContent = "!";
+});
+
+// تسجيل الزائر وإعداد الحذف عند انقطاع الاتصال
+const connectedRef = ref(db, ".info/connected");
+
+onValue(connectedRef, async (snapshot) => {
+
+  if (snapshot.val() === true) {
+
+    try {
+
+      await onDisconnect(sessionRef).remove();
+
+      await set(sessionRef, {
+        online: true
+      });
+
+    } catch (error) {
+      console.error("Firebase connection error:", error);
+    }
+
+  }
+
+});
 
 </script>
 
