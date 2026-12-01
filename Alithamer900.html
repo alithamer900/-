@@ -35,7 +35,6 @@ body {
   padding: 15px 12px 35px;
 }
 
-/* الشعار الرئيسي */
 .logo-area {
   display: flex;
   justify-content: center;
@@ -50,7 +49,6 @@ body {
   filter: drop-shadow(0 0 12px rgba(0,252,60,.2));
 }
 
-/* الأقسام */
 .section {
   margin-bottom: 23px;
 }
@@ -72,7 +70,6 @@ body {
   border-radius: 5px;
 }
 
-/* القنوات */
 .channels {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -130,7 +127,6 @@ body {
   line-height: 1.4;
 }
 
-/* تيليجرام */
 .telegram-float {
   position: fixed;
   right: 14px;
@@ -232,17 +228,14 @@ body {
 
 <div class="container">
 
-  <!-- الشعار -->
   <div class="logo-area">
     <img src="https://i.ibb.co/Cp1yXqYr/IMG-0991.png" alt="الشعار">
   </div>
 
-  <!-- القنوات -->
   <div id="channelSections"></div>
 
 </div>
 
-<!-- أيقونة تيليجرام -->
 <a href="https://t.me/AliThamer900"
    target="_blank"
    rel="noopener"
@@ -253,7 +246,6 @@ body {
   </svg>
 </a>
 
-<!-- نافذة طلب الانضمام -->
 <div class="telegram-overlay" id="telegramPopup">
 
   <div class="telegram-box">
@@ -265,7 +257,6 @@ body {
     </div>
 
     <h3>انضم إلى قناتنا على تيليجرام</h3>
-
     <p>تابع آخر الأخبار والتحديثات عبر قناتنا</p>
 
     <a href="https://t.me/AliThamer900"
@@ -284,9 +275,18 @@ body {
 
 <script>
 
-/* روابط القنوات */
-
 const sections = [
+
+  /* SERVER 1 - قناتان */
+
+  {
+    title: "SERVER ",
+    logo: "https://i.ibb.co/Cp1yXqYr/IMG-0991.png",
+    channels: [
+      ["SERVER 1", "https://alithamer900.github.io/-/Sport1.html"],
+      ["SERVER 2", "https://alithamer900.github.io/-/Sport.html"]
+    ]
+  },
 
   {
     title: "beIN SPORTS",
@@ -327,7 +327,6 @@ const sections = [
     ]
   },
 
-  /* كورة بلس قبل أبوظبي الرياضية */
   {
     title: "كورة بلس",
     logo: "https://www.google.com/s2/favicons?domain=koraplus.com&sz=128",
@@ -347,7 +346,6 @@ const sections = [
     ]
   },
 
-  /* الرياضية السعودية */
   {
     title: "الرياضية السعودية 🇸🇦",
     logo: "https://www.google.com/s2/favicons?domain=ksa-sport.com&sz=128",
@@ -368,8 +366,6 @@ const sections = [
   }
 
 ];
-
-/* إنشاء الأقسام والقنوات */
 
 const container = document.getElementById("channelSections");
 
@@ -403,6 +399,7 @@ sections.forEach(section => {
       logoBox.style.color = "#001870";
       logoBox.style.fontSize = "10px";
       logoBox.style.fontWeight = "bold";
+      logo.remove();
     };
 
     logoBox.appendChild(logo);
@@ -434,8 +431,6 @@ sections.forEach(section => {
   container.appendChild(sectionElement);
 
 });
-
-/* إغلاق نافذة تيليجرام */
 
 function closeTelegram() {
   document.getElementById("telegramPopup").style.display = "none";
