@@ -24,7 +24,7 @@ body {
   font-family: Arial, sans-serif;
   color: white;
   background:
-    linear-gradient(rgba(0,10,45,.88), rgba(0,10,45,.95)),
+    linear-gradient(rgba(0,10,45,.88),rgba(0,10,45,.95)),
     url("https://i.ibb.co/VpPrbF94/image.png") center/cover fixed;
 }
 
@@ -72,7 +72,7 @@ body {
 
 .channels {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 10px;
 }
 
@@ -110,7 +110,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255,255,255,.96);
+  background: #fff;
   border-radius: 10px;
   padding: 5px;
   overflow: hidden;
@@ -212,14 +212,9 @@ body {
   cursor: pointer;
 }
 
-@media (max-width: 350px) {
-  .channels {
-    gap: 7px;
-  }
-
-  .channel {
-    font-size: 10px;
-  }
+@media(max-width:350px) {
+  .channels { gap: 7px; }
+  .channel { font-size: 10px; }
 }
 </style>
 </head>
@@ -240,14 +235,12 @@ body {
    target="_blank"
    rel="noopener"
    class="telegram-float">
-
   <svg viewBox="0 0 24 24" width="27" height="27" fill="white">
     <path d="M22 2L2 9.5l7.2 2.3L18 5l-6.8 8.2.1 5.3 3.7-3.6 4.5 3.3L22 2z"/>
   </svg>
 </a>
 
 <div class="telegram-overlay" id="telegramPopup">
-
   <div class="telegram-box">
 
     <div class="telegram-icon">
@@ -275,95 +268,207 @@ body {
 
 <script>
 
+// ضع شعار كل قناة في خانة logo
+
 const sections = [
 
-  /* SERVER 1 - قناتان */
+{
+  title: "SERVER",
+  channels: [
+    {
+      name: "SERVER 1",
+      url: "https://alithamer900.github.io/-/Sport1.html",
+      logo: "https://i.ibb.co/hJk8TsBy/20261201-035108.png"
+    },
+    {
+      name: "SERVER 2",
+      url: "https://alithamer900.github.io/-/Sport.html",
+      logo: "https://i.ibb.co/hJk8TsBy/20261201-035108.png"
+    }
+  ]
+},
 
-  {
-    title: "SERVER ",
-    logo: "https://i.ibb.co/Cp1yXqYr/IMG-0991.png",
-    channels: [
-      ["SERVER 1", "https://alithamer900.github.io/-/Sport1.html"],
-      ["SERVER 2", "https://alithamer900.github.io/-/Sport.html"]
-    ]
-  },
+{
+  title: "beIN SPORTS",
+  channels: [
+    {
+      name: "beIN SPORTS 1",
+      url: "https://alithamer900.github.io/-/B1.html",
+      logo: "https://www.google.com/s2/favicons?domain=bein.com&sz=128"
+    },
+    {
+      name: "beIN SPORTS 2",
+      url: "https://alithamer900.github.io/-/B2.html",
+      logo: "https://www.google.com/s2/favicons?domain=bein.com&sz=128"
+    },
+    {
+      name: "beIN SPORTS 3",
+      url: "https://alithamer900.github.io/-/B3.html",
+      logo: "https://www.google.com/s2/favicons?domain=bein.com&sz=128"
+    },
+    {
+      name: "beIN SPORTS 4",
+      url: "https://alithamer900.github.io/-/B4.html",
+      logo: "https://www.google.com/s2/favicons?domain=bein.com&sz=128"
+    },
+    {
+      name: "beIN SPORTS 5",
+      url: "https://alithamer900.github.io/-/B5.html",
+      logo: "https://www.google.com/s2/favicons?domain=bein.com&sz=128"
+    },
+    {
+      name: "beIN SPORTS 6",
+      url: "https://alithamer900.github.io/-/B6.html",
+      logo: "https://www.google.com/s2/favicons?domain=bein.com&sz=128"
+    },
+    {
+      name: "beIN SPORTS 7",
+      url: "https://912acsss8af382.siiir.online/playervv5.php?match=4741988&key=9f39972b67d6ce22189507d008acwc26&app=1",
+      logo: "https://www.google.com/s2/favicons?domain=bein.com&sz=128"
+    },
+    {
+      name: "beIN SPORTS 8",
+      url: "",
+      logo: "https://www.google.com/s2/favicons?domain=bein.com&sz=128"
+    },
+    {
+      name: "beIN SPORTS 9",
+      url: "",
+      logo: "https://www.google.com/s2/favicons?domain=bein.com&sz=128"
+    }
+  ]
+},
 
-  {
-    title: "beIN SPORTS",
-    logo: "https://www.google.com/s2/favicons?domain=bein.com&sz=128",
-    channels: [
-      ["beIN SPORTS 1", "https://alithamer900.github.io/-/B1.html"],
-      ["beIN SPORTS 2", "https://alithamer900.github.io/-/B2.html"],
-      ["beIN SPORTS 3", "https://alithamer900.github.io/-/B3.html"],
-      ["beIN SPORTS 4", "https://alithamer900.github.io/-/B4.html"],
-      ["beIN SPORTS 5", "https://alithamer900.github.io/-/B5.html"],
-      ["beIN SPORTS 6", "https://alithamer900.github.io/-/B6.html"],
-      ["beIN SPORTS 7", "https://912acsss8af382.siiir.online/playervv5.php?match=4741988&key=9f39972b67d6ce22189507d008acwc26&app=1"],
-      ["beIN SPORTS 8", ""],
-      ["beIN SPORTS 9", ""]
-    ]
-  },
+{
+  title: "SHAHID",
+  channels: [
+    {
+      name: "SHAHID 1",
+      url: "https://alithamer900.github.io/-/shahid1.html",
+      logo: "https://www.google.com/s2/favicons?domain=shahid.mbc.net&sz=128"
+    },
+    {
+      name: "SHAHID 2",
+      url: "https://alithamer900.github.io/-/shahid2.html",
+      logo: "https://www.google.com/s2/favicons?domain=shahid.mbc.net&sz=128"
+    },
+    {
+      name: "SHAHID 3",
+      url: "https://alithamer900.github.io/-/shahid3.html",
+      logo: "https://www.google.com/s2/favicons?domain=shahid.mbc.net&sz=128"
+    },
+    {
+      name: "SHAHID 4",
+      url: "https://alithamer900.github.io/-/shahid4.html",
+      logo: "https://www.google.com/s2/favicons?domain=shahid.mbc.net&sz=128"
+    },
+    {
+      name: "SHAHID 5",
+      url: "https://alithamer900.github.io/-/shahid5.html",
+      logo: "https://www.google.com/s2/favicons?domain=shahid.mbc.net&sz=128"
+    },
+    {
+      name: "MBC ACTION",
+      url: "https://alithamer900.github.io/-/MBCAction.html",
+      logo: "https://i.ibb.co/Gf3LtnC1/MBC-Action-Logo-svg.png"
+    }
+  ]
+},
 
-  {
-    title: "SHAHID",
-    logo: "https://www.google.com/s2/favicons?domain=shahid.mbc.net&sz=128",
-    channels: [
-      ["SHAHID 1", "https://alithamer900.github.io/-/shahid1.html"],
-      ["SHAHID 2", "https://alithamer900.github.io/-/shahid2.html"],
-      ["SHAHID 3", "https://alithamer900.github.io/-/shahid3.html"],
-      ["SHAHID 4", "https://alithamer900.github.io/-/shahid4.html"],
-      ["SHAHID 5", "https://alithamer900.github.io/-/shahid5.html"],
-      ["MBC ACTION", "https://alithamer900.github.io/-/MBCAction.html"]
-    ]
-  },
+{
+  title: "STARZPLAY",
+  channels: [
+    {
+      name: "STARZPLAY 1",
+      url: "https://alithamer900.github.io/-/starzplay1.html",
+      logo: "https://i.ibb.co/9CVb9nT/STARZPLAY.png"
+    },
+    {
+      name: "STARZPLAY 2",
+      url: "https://alithamer900.github.io/-/starzplay2.html",
+      logo: "https://i.ibb.co/9CVb9nT/STARZPLAY.png"
+    },
+    {
+      name: "STARZPLAY 3",
+      url: "https://alithamer900.github.io/-/starzplay3.html",
+      logo: "https://i.ibb.co/9CVb9nT/STARZPLAY.png"
+    }
+  ]
+},
 
-  {
-    title: "STARZPLAY",
-    logo: "https://www.google.com/s2/favicons?domain=starzplay.com&sz=128",
-    channels: [
-      ["STARZPLAY 1", "https://alithamer900.github.io/-/starzplay1.html"],
-      ["STARZPLAY 2", "https://alithamer900.github.io/-/starzplay2.html"],
-      ["STARZPLAY 3", "https://alithamer900.github.io/-/starzplay3.html"]
-    ]
-  },
+{
+  title: "كورة بلس",
+  channels: [
+    {
+      name: "كورة بلس 1",
+      url: "https://alithamer900.github.io/-/koraplus1.html",
+      logo: "https://www.google.com/s2/favicons?domain=koraplus.com&sz=128"
+    },
+    {
+      name: "كورة بلس 2",
+      url: "https://alithamer900.github.io/-/koraplus2.html",
+      logo: "https://www.google.com/s2/favicons?domain=koraplus.com&sz=128"
+    },
+    {
+      name: "كورة بلس 3",
+      url: "https://alithamer900.github.io/-/koraplus3.html",
+      logo: "https://www.google.com/s2/favicons?domain=koraplus.com&sz=128"
+    }
+  ]
+},
 
-  {
-    title: "كورة بلس",
-    logo: "https://www.google.com/s2/favicons?domain=koraplus.com&sz=128",
-    channels: [
-      ["كورة بلس 1", "https://alithamer900.github.io/-/koraplus1.html"],
-      ["كورة بلس 2", "https://alithamer900.github.io/-/koraplus2.html"],
-      ["كورة بلس 3", "https://alithamer900.github.io/-/koraplus3.html"]
-    ]
-  },
+{
+  title: "أبوظبي الرياضية",
+  channels: [
+    {
+      name: "أبوظبي الرياضية 1",
+      url: "https://alithamer900.github.io/-/AD1.html",
+      logo: "https://i.ibb.co/VpY4spCM/images.png"
+    },
+    {
+      name: "أبوظبي الرياضية 2",
+      url: "https://alithamer900.github.io/-/AD2.html",
+      logo: "https://i.ibb.co/VpY4spCM/images.png"
+    }
+  ]
+},
 
-  {
-    title: "أبوظبي الرياضية",
-    logo: "https://www.google.com/s2/favicons?domain=adtv.ae&sz=128",
-    channels: [
-      ["أبوظبي الرياضية 1", "https://alithamer900.github.io/-/AD1.html"],
-      ["أبوظبي الرياضية 2", "https://alithamer900.github.io/-/AD2.html"]
-    ]
-  },
+{
+  title: "الرياضية السعودية 🇸🇦",
+  channels: [
+    {
+      name: "السعودية الرياضية 1",
+      url: "https://alithamer900.github.io/-/KSA1.html",
+      logo: "https://i.ibb.co/yckfqL9n/image.jpg"
+    },
+    {
+      name: "السعودية الرياضية 2",
+      url: "https://alithamer900.github.io/-/KSA2.html",
+      logo: "https://i.ibb.co/yckfqL9n/image.jpg"
+    },
+    {
+      name: "السعودية الرياضية 3",
+      url: "https://alithamer900.github.io/-/KSA3.html",
+      logo: "https://i.ibb.co/yckfqL9n/image.jpg"
+    }
+  ]
+},
 
-  {
-    title: "الرياضية السعودية 🇸🇦",
-    logo: "https://www.google.com/s2/favicons?domain=ksa-sport.com&sz=128",
-    channels: [
-      ["السعودية الرياضية 1", "https://alithamer900.github.io/-/KSA1.html"],
-      ["السعودية الرياضية 2", "https://alithamer900.github.io/-/KSA2.html"],
-      ["السعودية الرياضية 3", "https://alithamer900.github.io/-/KSA3.html"]
-    ]
-  },
-
-  {
-    title: "الكويت الرياضية",
-    logo: "https://www.google.com/s2/favicons?domain=kuwaittv.gov.kw&sz=128",
-    channels: [
-      ["الكويت الرياضية 1", "https://alithamer900.github.io/-/Kuwait1.html"],
-      ["الكويت الرياضية 2", "https://alithamer900.github.io/-/Kuwait2.html"]
-    ]
-  }
+{
+  title: "الكويت الرياضية",
+  channels: [
+    {
+      name: "الكويت الرياضية 1",
+      url: "https://alithamer900.github.io/-/Kuwait1.html",
+      logo: "https://www.google.com/s2/favicons?domain=kuwaittv.gov.kw&sz=128"
+    },
+    {
+      name: "الكويت الرياضية 2",
+      url: "https://alithamer900.github.io/-/Kuwait2.html",
+      logo: "https://www.google.com/s2/favicons?domain=kuwaittv.gov.kw&sz=128"
+    }
+  ]
+}
 
 ];
 
@@ -391,31 +496,32 @@ sections.forEach(section => {
     logoBox.className = "channel-logo";
 
     const logo = document.createElement("img");
-    logo.src = section.logo;
-    logo.alt = section.title;
+    logo.src = channel.logo || "";
+    logo.alt = channel.name;
 
     logo.onerror = () => {
-      logoBox.textContent = section.title;
-      logoBox.style.color = "#001870";
-      logoBox.style.fontSize = "10px";
-      logoBox.style.fontWeight = "bold";
       logo.remove();
+      logoBox.textContent = channel.name;
+      logoBox.style.color = "#001870";
+      logoBox.style.fontSize = "9px";
+      logoBox.style.fontWeight = "bold";
+      logoBox.style.textAlign = "center";
     };
 
     logoBox.appendChild(logo);
 
     const name = document.createElement("span");
     name.className = "channel-name";
-    name.textContent = channel[0];
+    name.textContent = channel.name;
 
     button.append(logoBox, name);
 
     button.addEventListener("click", () => {
 
-      const url = channel[1].trim();
+      const url = (channel.url || "").trim();
 
       if (!url) {
-        alert("أضف رابط البث لهذه القناة أولاً");
+        alert("أضف رابط القناة أولاً");
         return;
       }
 
